@@ -359,6 +359,42 @@
 
             <div class="space-y-6">
                     <!-- First publication -->
+                                    <div class="card">
+                    <h3 class="text-xl mb-2">Assumption-free stability for ranking problems</h3>
+                    <p class="text-sm mb-2">R. Liang, J. A. Soloff, R. F. Barber, and R. Willett</p>
+                    <p class="text-sm italic mb-4">To appear in Transactions on Machine Learning Research</p>
+                    <div class="publication-links">
+                        <a href="https://arxiv.org/abs/2506.02257" class="publication-link" target=&ldquo;blank&rdquo;>
+                            <i data-lucide="file-text"></i>
+                            <span>preprint</span>
+                        </a>
+                        <button class="tldr-button" onclick="toggleTldr(this)">
+                            <i data-lucide="chevron-down" class="chevron-icon"></i>
+                            <span>abstract</span>
+                        </button>
+                    </div>
+            
+                    <div class="tldr-content">
+                        <div class="p-4">
+                            <p class="text-sm">
+                                In this work, we consider ranking problems among a finite set of candidates: for instance, selecting the top-\(k\) items among a 
+                                larger list of candidates or obtaining the full ranking of all items in the set. These problems are often unstable, in the 
+                                sense that estimating a ranking from noisy data can exhibit high sensitivity to small perturbations. Concretely, if we use 
+                                data to provide a score for each item (say, by aggregating preference data over a sample of users), then for two items with 
+                                similar scores, small fluctuations in the data can alter the relative ranking of those items. Many existing theoretical 
+                                results for ranking problems assume a separation condition to avoid this challenge, but real-world data often contains items 
+                                whose scores are approximately tied, limiting the applicability of existing theory. To address this gap, we develop a new 
+                                algorithmic stability framework for ranking problems, and propose two novel ranking operators for achieving stable ranking: 
+                                the inflated top-\(k\) for the top-\(k\) selection problem and the inflated full ranking for ranking the full list. To 
+                                enable stability, each method allows for expressing some uncertainty in the output. For both of these two problems, our 
+                                proposed methods provide guaranteed stability, with no assumptions on data distributions and no dependence on the total number 
+                                of candidates to be ranked. Experiments on real-world data confirm that the proposed methods offer stability without compromising 
+                                the informativeness of the output.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
                     <div class="card">
                         <h3 class="text-xl mb-2">Calibration without labels in multiple testing</h3>
                         <p class="text-sm mb-2">A. S. Wadekar and J. A. Soloff</p>
@@ -851,6 +887,37 @@
             <div class="space-y-6">
 
                 <div class="card">
+                    <h3 class="text-xl mb-2">A local knockoff filter for controlling the boundary false discovery rate</h3>
+                    <p class="text-sm mb-2">J. A. Soloff</p>
+                    <div class="publication-links">
+                        <a href="https://arxiv.org/abs/2612.00666" class="publication-link" target=&ldquo;blank&rdquo;>
+                            <i data-lucide="file-text"></i>
+                            <span>preprint</span>
+                        </a>
+                        <button class="tldr-button" onclick="toggleTldr(this)">
+                            <i data-lucide="chevron-down" class="chevron-icon"></i>
+                            <span>abstract</span>
+                        </button>
+                    </div>
+            
+                    <div class="tldr-content">
+                        <div class="p-4">
+                            <p class="text-sm">
+                                Knockoffs is a versatile framework originally designed for controlling the false discovery rate (FDR) in variable selection 
+                                problems. This paper introduces a <i>local knockoff filter</i> in the same framework, which controls instead the boundary false 
+                                discovery rate (bFDR), the probability that the least extreme selected variable is null. As opposed to FDR control, which allows 
+                                weak selections to "piggyback" on stronger ones, bFDR control directly limits the risk of a false discovery at the decision 
+                                boundary. Like the standard knockoff filter, the local filter relies only on the symmetry of the null W-statistics, preserving 
+                                flexibility in constructing knockoff variables and in choosing feature importance statistics. In particular, the local filter is 
+                                compatible with both the fixed-X and model-X knockoff settings. Numerical experiments demonstrate that the local knockoff 
+                                filter avoids gratuitous false discoveries and sometimes exhibits superior average-case operating characteristics to the standard 
+                                filter.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
                     <h3 class="text-xl mb-2">An analysis of binary isotonic regression: Degrees of freedom and implications for calibration</h3>
                     <p class="text-sm mb-2">R. Rossellini, R. F. Barber, Z. Ren, J. A. Soloff</p>
                     <div class="publication-links">
@@ -914,41 +981,7 @@
                         </div>
                     </div>
                 </div>
-                
-                <div class="card">
-                    <h3 class="text-xl mb-2">Assumption-free stability for ranking problems</h3>
-                    <p class="text-sm mb-2">R. Liang, J. A. Soloff, R. F. Barber, and R. Willett</p>
-                    <div class="publication-links">
-                        <a href="https://arxiv.org/abs/2506.02257" class="publication-link" target=&ldquo;blank&rdquo;>
-                            <i data-lucide="file-text"></i>
-                            <span>preprint</span>
-                        </a>
-                        <button class="tldr-button" onclick="toggleTldr(this)">
-                            <i data-lucide="chevron-down" class="chevron-icon"></i>
-                            <span>abstract</span>
-                        </button>
-                    </div>
             
-                    <div class="tldr-content">
-                        <div class="p-4">
-                            <p class="text-sm">
-                                In this work, we consider ranking problems among a finite set of candidates: for instance, selecting the top-\(k\) items among a 
-                                larger list of candidates or obtaining the full ranking of all items in the set. These problems are often unstable, in the 
-                                sense that estimating a ranking from noisy data can exhibit high sensitivity to small perturbations. Concretely, if we use 
-                                data to provide a score for each item (say, by aggregating preference data over a sample of users), then for two items with 
-                                similar scores, small fluctuations in the data can alter the relative ranking of those items. Many existing theoretical 
-                                results for ranking problems assume a separation condition to avoid this challenge, but real-world data often contains items 
-                                whose scores are approximately tied, limiting the applicability of existing theory. To address this gap, we develop a new 
-                                algorithmic stability framework for ranking problems, and propose two novel ranking operators for achieving stable ranking: 
-                                the inflated top-\(k\) for the top-\(k\) selection problem and the inflated full ranking for ranking the full list. To 
-                                enable stability, each method allows for expressing some uncertainty in the output. For both of these two problems, our 
-                                proposed methods provide guaranteed stability, with no assumptions on data distributions and no dependence on the total number 
-                                of candidates to be ranked. Experiments on real-world data confirm that the proposed methods offer stability without compromising 
-                                the informativeness of the output.
-                            </p>
-                        </div>
-                    </div>
-                </div>
 
                 <div class="card">
                     <h3 class="text-xl mb-2">Testing conditional independence under isotonicity</h3>
