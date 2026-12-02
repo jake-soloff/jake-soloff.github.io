@@ -142,6 +142,47 @@
             background-color: var(--color-amber-800);
         }
 
+        /* Publication topic filters */
+        #topic-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        #topic-filters button {
+            border: 1px solid var(--color-amber-900);
+            border-radius: 4px;
+            padding: 0.35rem 0.7rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        #topic-filters button:hover {
+            background-color: var(--color-amber-100);
+        }
+
+        #topic-filters button[aria-pressed="true"] {
+            background-color: var(--color-amber-900);
+            color: var(--color-amber-50);
+        }
+
+        #research [hidden] {
+            display: none !important;
+        }
+
+        /* Avoid extra spacing when earlier papers are filtered out. */
+        .paper-list > .card {
+            margin-top: 0 !important;
+        }
+
+        .paper-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
         .publication-links {
             display: flex;
             gap: 1rem;
@@ -168,6 +209,14 @@
             overflow: hidden;
             transition: max-height 0.3s ease-out;
             margin-top: .5rem;
+        }
+
+        .tldr-content p {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 0.875rem;
+            line-height: 1.8;
+            text-align: justify;
+            hyphens: auto;
         }
 
         .tldr-content.expanded {
@@ -353,13 +402,27 @@
 
         <!-- Research Section -->
         <section id="research">
-            <h2 class="section-title">
+
+            <!-- Add space-separated topic IDs to each paper's data-topics attribute. -->
+            <div id="topic-filters" role="group" aria-label="Filter papers by topic" hidden>
+                <button type="button" data-filter="all" aria-pressed="true">All papers</button>
+                <button type="button" data-filter="multiple-testing" aria-pressed="false">Multiple testing</button>
+                <button type="button" data-filter="calibration" aria-pressed="false">Calibration</button>
+                <button type="button" data-filter="stability" aria-pressed="false">Stability</button>
+                <button type="button" data-filter="empirical-bayes" aria-pressed="false">Empirical Bayes</button>
+                <button type="button" data-filter="shape" aria-pressed="false">Shape constraints</button>
+                <!-- <button type="button" data-filter="assessment" aria-pressed="false">Model assessment</button> -->
+                <button type="button" data-filter="incentives" aria-pressed="false">Mechanism design</button>
+            </div>
+            <p id="no-papers" class="text-sm text-center mb-6" role="status" hidden>No papers match this topic.</p>
+
+            <h2 class="section-title" id="publications-heading">
                 <span>Publications</span>
             </h2>
 
-            <div class="space-y-6">
+            <div class="paper-list" aria-labelledby="publications-heading">
                     <!-- First publication -->
-                                    <div class="card">
+                                    <div class="card" data-topics="stability">
                     <h3 class="text-xl mb-2">Assumption-free stability for ranking problems</h3>
                     <p class="text-sm mb-2">R. Liang, J. A. Soloff, R. F. Barber, and R. Willett</p>
                     <p class="text-sm italic mb-4">To appear in Transactions on Machine Learning Research (TMLR)</p>
@@ -395,7 +458,7 @@
                     </div>
                 </div>
 
-                    <div class="card">
+                    <div class="card" data-topics="multiple-testing calibration empirical-bayes shape">
                         <h3 class="text-xl mb-2">Calibration without labels in multiple testing</h3>
                         <p class="text-sm mb-2">A. S. Wadekar and J. A. Soloff</p>
                         <p class="text-sm italic mb-4">To appear in Advances in Neural Information Processing Systems 40 (NeurIPS 2026)</p>
@@ -430,7 +493,7 @@
                     </div>
 
 
-                    <div class="card">
+                    <div class="card" data-topics="stability">
                     <h3 class="text-xl mb-2">Stability via resampling: Statistical problems beyond the real line</h3>
                     <p class="text-sm mb-2">J. A. Soloff, R. F. Barber, and R. Willett</p>
                     <p class="text-sm italic mb-4">Electronic Journal of Statistics, 20(2), 4179-4207</p>
@@ -468,7 +531,7 @@
                 </div>
 
 
-                <div class="card">
+                <div class="card" data-topics="incentives">
                     <h3 class="text-xl mb-2">Principal-agent hypothesis testing</h3>
                     <p class="text-sm mb-2">S. Bates, M. I. Jordan, M. Sklar, and J. A. Soloff</p>
                     <p class="text-sm italic mb-4">To appear in Journal of the American Statistical Association</p>
@@ -504,7 +567,7 @@
                     </div>
                 </div>
  
-                <div class="card">
+                <div class="card" data-topics="">
                     <h3 class="text-xl mb-2">Cross-validation with antithetic Gaussian randomization</h3>
                     <p class="text-sm mb-2">S. Liu, S. Panigrahi, and J. A. Soloff</p>
                     <p class="text-sm italic mb-4">Journal of the Royal Statistical Society: Series B, qkag073</p>
@@ -547,7 +610,7 @@
                 </div>
 
 
-                 <div class="card">
+                 <div class="card" data-topics="multiple-testing calibration">
                     <h3 class="text-xl mb-2">A frequentist local false discovery rate</h3>
                     <p class="text-sm mb-2">D. Xiang, J. A. Soloff, and W. Fithian</p>
                     <p class="text-sm italic mb-4">Biometrika, 113(1), asaf083</p>
@@ -586,7 +649,7 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card" data-topics="stability">
                     <h3 class="text-xl mb-2">Stabilizing black-box model selection with the inflated argmax</h3>
                     <p class="text-sm mb-2">M. Adrian, J. A. Soloff, and R. Willett</p>
                     <p class="text-sm italic mb-4">Transactions on Machine Learning Research (TMLR)</p>
@@ -629,7 +692,7 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card" data-topics="calibration">
                     <h3 class="text-xl mb-2">Can a calibration metric be both testable and actionable?</h3>
                     <p class="text-sm mb-2">R. Rossellini, J. A. Soloff, R. F. Barber, Z. Ren, and R. Willett</p>
                     <p class="text-sm italic mb-4">Proceedings of the 38th Conference on Learning Theory (COLT 2025)</p>
@@ -668,7 +731,7 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card" data-topics="stability">
                     <h3 class="text-xl mb-2">Building a stable classifier with the inflated argmax</h3>
                     <p class="text-sm mb-2">J. A. Soloff, R. F. Barber, and R. Willett</p>
                     <p class="text-sm italic mb-4">Advances in Neural Information Processing Systems 38 (NeurIPS 2024)</p>
@@ -712,7 +775,7 @@
                 </div>
             
                 <!-- Second publication -->
-                <div class="card">
+                <div class="card" data-topics="stability">
                     <h3 class="text-xl mb-2">Bagging provides assumption-free stability</h3>
                     <p class="text-sm mb-2">J. A. Soloff, R. F. Barber, and R. Willett</p>
                     <p class="text-sm italic mb-4">Journal of Machine Learning Research, 25(131), 1-35</p>
@@ -754,7 +817,7 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card" data-topics="multiple-testing empirical-bayes shape">
                     <h3 class="text-xl mb-2">The edge of discovery: Controlling the local false discovery rate at the margin</h3>
                     <p class="text-sm mb-2">J. A. Soloff, D. Xiang, and W. Fithian</p>
                     <p class="text-sm italic mb-4">Annals of Statistics, 52(2), 580-601</p>
@@ -764,7 +827,7 @@
                             <i data-lucide="file-text"></i>
                             <span>preprint</span>
                         </a>
-                        <a href="http://dx.doi.org/10.1214/24-AOS2359" class="publication-link" target=&ldquo;blank&rdquo;>
+                        <a href="https://dx.doi.org/10.1214/24-AOS2359" class="publication-link" target=&ldquo;blank&rdquo;>
                             <i data-lucide="book-open"></i>
                             <span>paper</span>
                         </a>
@@ -798,7 +861,7 @@
                 </div>
 
 
-                <div class="card">
+                <div class="card" data-topics="empirical-bayes shape">
                     <h3 class="text-xl mb-2">Multivariate, heteroscedastic empirical Bayes via nonparametric maximum likelihood</h3>
                     <p class="text-sm mb-2">J. A. Soloff, A. Guntuboyina, and B. Sen</p>
                     <p class="text-sm italic mb-4">Journal of the Royal Statistical Society: Series B, 87(1), 1-32</p>
@@ -843,7 +906,7 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card" data-topics="shape">
                     <h3 class="text-xl mb-2">Distribution-free properties of isotonic regression</h3>
                     <p class="text-sm mb-2">J. A. Soloff, A. Guntuboyina, and J. Pitman</p>
                     <p class="text-sm italic mb-4">Electronic Journal of Statistics, 13(2), 3243-3253</p>
@@ -878,15 +941,15 @@
 
             </div>
 
-<h2 class="section-title mt-12">
+            <h2 class="section-title mt-12" id="preprints-heading">
                 <span>Preprints</span>
             </h2>
 
             
 
-            <div class="space-y-6">
+            <div class="paper-list" aria-labelledby="preprints-heading">
 
-                <div class="card">
+                <div class="card" data-topics="multiple-testing calibration empirical-bayes shape">
                     <h3 class="text-xl mb-2">A local knockoff filter for controlling the boundary false discovery rate</h3>
                     <p class="text-sm mb-2">J. A. Soloff</p>
                     <div class="publication-links">
@@ -917,7 +980,7 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card" data-topics="calibration shape">
                     <h3 class="text-xl mb-2">An analysis of binary isotonic regression: Degrees of freedom and implications for calibration</h3>
                     <p class="text-sm mb-2">R. Rossellini, R. F. Barber, Z. Ren, J. A. Soloff</p>
                     <div class="publication-links">
@@ -948,7 +1011,7 @@
                     </div>
                 </div>
                 
-                <div class="card">
+                <div class="card" data-topics="multiple-testing empirical-bayes shape">
                     <h3 class="text-xl mb-2">Estimating the local false discovery rate under an unknown symmetric null</h3>
                     <p class="text-sm mb-2">D. Xiang, W. Fithian, N. Ignatiadis, J. A. Soloff, and A. Weinstein</p>
                     <div class="publication-links">
@@ -983,7 +1046,7 @@
                 </div>
             
 
-                <div class="card">
+                <div class="card" data-topics="shape">
                     <h3 class="text-xl mb-2">Testing conditional independence under isotonicity</h3>
                     <p class="text-sm mb-2">R. Hore, J. A. Soloff, R. F. Barber, and R. J. Samworth</p>
                     <div class="publication-links">
@@ -1018,7 +1081,7 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card" data-topics="shape">
                     <h3 class="text-xl mb-2">Covariance estimation with nonnegative partial correlations</h3>
                     <p class="text-sm mb-2">J. A. Soloff, A. Guntuboyina, and M. I. Jordan</p>
                     <div class="publication-links">
@@ -1046,7 +1109,7 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card" data-topics="incentives">
                     <h3 class="text-xl mb-2">Incentive-theoretic Bayesian inference for collaborative science</h3>
                     <p class="text-sm mb-2">S. Bates, M. I. Jordan, M. Sklar, and J. A. Soloff</p>
                     <div class="publication-links">
@@ -1159,6 +1222,39 @@
             content.classList.toggle('expanded');
             chevron.classList.toggle('expanded');
         }
+    </script>
+    <script>
+        const topicFilters = document.getElementById('topic-filters');
+        const topicButtons = topicFilters.querySelectorAll('[data-filter]');
+        const paperLists = document.querySelectorAll('#research .paper-list');
+
+        function filterPapers(topic) {
+            let totalVisible = 0;
+            paperLists.forEach(list => {
+                let visible = 0;
+                list.querySelectorAll('.card').forEach(paper => {
+                    const topics = (paper.dataset.topics || '').trim().split(/\s+/);
+                    paper.hidden = topic !== 'all' && !topics.includes(topic);
+                    if (!paper.hidden) visible++;
+                });
+                list.hidden = visible === 0;
+                // Keep the Publications heading above the filter bar.
+                if (list.getAttribute('aria-labelledby') === 'preprints-heading') {
+                    document.getElementById('preprints-heading').hidden = visible === 0;
+                }
+                totalVisible += visible;
+            });
+            document.getElementById('no-papers').hidden = totalVisible !== 0;
+            topicButtons.forEach(button => {
+                button.setAttribute('aria-pressed', String(button.dataset.filter === topic));
+            });
+        }
+
+        topicButtons.forEach(button => {
+            button.addEventListener('click', () => filterPapers(button.dataset.filter));
+        });
+        topicFilters.hidden = false;
+        filterPapers('all');
     </script>
 </body>
 </html>
